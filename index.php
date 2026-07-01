@@ -4,6 +4,27 @@
  */
 $page_title = "Home - Preparing Tech Leaders";
 require_once 'includes/db.php';
+
+// Fetch all rankers
+try {
+    $rankers_stmt = $conn->query("SELECT * FROM rankers ORDER BY rank_order ASC, id DESC");
+    $rankers = $rankers_stmt->fetchAll();
+} catch (PDOException $e) {
+    $rankers = [];
+}
+$total_rankers = count($rankers);
+
+// Get stats values from settings
+$est_year = get_setting('stat_established', '2025');
+$mentors_count = get_setting('stat_mentors', '3');
+$passing_rate = get_setting('stat_passing_rate', '100%');
+
+// Max SPI
+$max_spi = '10/10';
+if ($total_rankers > 0) {
+    $max_spi = $rankers[0]['spi'];
+}
+
 require_once 'includes/header.php';
 ?>
 
@@ -67,27 +88,27 @@ require_once 'includes/header.php';
                 <div class="hero-card">
 
                     <div class="stat-grid">
-
+ 
                         <div class="stat-box">
-                            <h3>3</h3>
+                            <h3><?php echo $total_rankers; ?></h3>
                             <p>GTU Top Rankers</p>
                         </div>
-
+ 
                         <div class="stat-box">
-                            <h3>10/10</h3>
+                            <h3><?php echo htmlspecialchars($max_spi); ?></h3>
                             <p>Topper's SPI Score</p>
                         </div>
-
+ 
                         <div class="stat-box">
-                            <h3>Est. 2025</h3>
+                            <h3>Est. <?php echo htmlspecialchars($est_year); ?></h3>
                             <p>Year Established</p>
                         </div>
-
+ 
                         <div class="stat-box">
-                            <h3>3</h3>
+                            <h3><?php echo htmlspecialchars($mentors_count); ?></h3>
                             <p>Expert Mentors</p>
                         </div>
-
+ 
                     </div>
 
                     <div class="recruiters">
@@ -201,28 +222,31 @@ require_once 'includes/header.php';
             <div class="col-md-3 col-6">
                 <div class="stat-item">
                     <i class="fas fa-trophy stat-icon"></i>
-                    <h3 class="counter" data-target="3" data-suffix="">0</h3>
+                    <h3 class="counter" data-target="<?php echo $total_rankers; ?>" data-suffix="">0</h3>
                     <p>GTU Top Rankers</p>
                 </div>
             </div>
             <div class="col-md-3 col-6">
                 <div class="stat-item">
                     <i class="fas fa-chalkboard-teacher stat-icon"></i>
-                    <h3 class="counter" data-target="3" data-suffix="">0</h3>
+                    <h3 class="counter" data-target="<?php echo intval($mentors_count); ?>" data-suffix="">0</h3>
                     <p>Expert Mentors</p>
                 </div>
             </div>
             <div class="col-md-3 col-6">
                 <div class="stat-item">
                     <i class="fas fa-star stat-icon"></i>
-                    <h3 class="counter" data-target="10" data-suffix="/10">0</h3>
+                    <h3 class="counter" data-target="<?php echo floatval($max_spi); ?>" data-suffix="<?php 
+                        $slash_pos = strpos($max_spi, '/');
+                        echo ($slash_pos !== false) ? substr($max_spi, $slash_pos) : '';
+                    ?>">0</h3>
                     <p>Topper's Perfect SPI</p>
                 </div>
             </div>
             <div class="col-md-3 col-6">
                 <div class="stat-item">
                     <i class="fas fa-chart-line stat-icon"></i>
-                    <h3 class="counter" data-target="100" data-suffix="%">0</h3>
+                    <h3 class="counter" data-target="<?php echo intval($passing_rate); ?>" data-suffix="%">0</h3>
                     <p>GTU Passing Rate</p>
                 </div>
             </div>
@@ -238,54 +262,52 @@ require_once 'includes/header.php';
             <h2 class="section-title text-dark">Our Academic Toppers</h2>
         </div>
         <div class="row g-4 justify-content-center">
-            <!-- Topper 1 -->
-            <div class="col-md-4 col-sm-6">
-                <div class="topper-card">
-                    <div class="topper-header">
-                        <span class="topper-badge"><i class="fas fa-trophy text-warning me-1"></i>GTU Rank 1</span>
-                        <div class="topper-avatar">
-                            <i class="fas fa-user-graduate"></i>
+            <?php 
+            $rank_index = 1;
+            foreach ($rankers as $row): 
+                $badge_icon = "fa-award";
+                $badge_color = "text-light";
+                $header_style = "";
+                $avatar_style = "";
+                
+                if ($rank_index == 1) {
+                    $badge_icon = "fa-trophy text-warning";
+                    $badge_color = "";
+                    $header_style = "";
+                    $avatar_style = "";
+                } elseif ($rank_index == 2) {
+                    $badge_icon = "fa-award";
+                    $header_style = "background: linear-gradient(135deg, #475569 0%, #1e293b 100%);";
+                    $avatar_style = "color: #475569;";
+                } elseif ($rank_index == 3) {
+                    $badge_icon = "fa-award";
+                    $header_style = "background: linear-gradient(135deg, #b45309 0%, #78350f 100%);";
+                    $avatar_style = "color: #b45309;";
+                } else {
+                    $header_style = "background: linear-gradient(135deg, #0d9488 0%, #115e59 100%);";
+                    $avatar_style = "color: #0d9488;";
+                }
+            ?>
+                <!-- Topper <?php echo $rank_index; ?> -->
+                <div class="col-md-4 col-sm-6">
+                    <div class="topper-card">
+                        <div class="topper-header" style="<?php echo $header_style; ?>">
+                            <span class="topper-badge"><i class="fas <?php echo $badge_icon; ?> me-1 <?php echo $badge_color; ?>"></i><?php echo htmlspecialchars($row['rank_title']); ?></span>
+                            <div class="topper-avatar" style="<?php echo $avatar_style; ?>">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                        </div>
+                        <div class="topper-body">
+                            <h4 class="topper-name text-dark"><?php echo htmlspecialchars($row['name']); ?></h4>
+                            <p class="topper-program"><?php echo htmlspecialchars($row['department']); ?></p>
+                            <div class="topper-spi">SPI: <?php echo htmlspecialchars($row['spi']); ?></div>
                         </div>
                     </div>
-                    <div class="topper-body">
-                        <h4 class="topper-name text-dark">Prajapati Henika</h4>
-                        <p class="topper-program">BCA Department</p>
-                        <div class="topper-spi">SPI: 10 / 10</div>
-                    </div>
                 </div>
-            </div>
-            <!-- Topper 2 -->
-            <div class="col-md-4 col-sm-6">
-                <div class="topper-card">
-                    <div class="topper-header" style="background: linear-gradient(135deg, #475569 0%, #1e293b 100%);">
-                        <span class="topper-badge"><i class="fas fa-award text-light me-1"></i>GTU Rank 2</span>
-                        <div class="topper-avatar" style="color: #475569;">
-                            <i class="fas fa-user-graduate"></i>
-                        </div>
-                    </div>
-                    <div class="topper-body">
-                        <h4 class="topper-name text-dark">Panchal Disha</h4>
-                        <p class="topper-program">BCA Department</p>
-                        <div class="topper-spi">SPI: 9.73 / 10</div>
-                    </div>
-                </div>
-            </div>
-            <!-- Topper 3 -->
-            <div class="col-md-4 col-sm-6">
-                <div class="topper-card">
-                    <div class="topper-header" style="background: linear-gradient(135deg, #b45309 0%, #78350f 100%);">
-                        <span class="topper-badge"><i class="fas fa-award text-light me-1"></i>GTU Rank 3</span>
-                        <div class="topper-avatar" style="color: #b45309;">
-                            <i class="fas fa-user-graduate"></i>
-                        </div>
-                    </div>
-                    <div class="topper-body">
-                        <h4 class="topper-name text-dark">Shah Kanal</h4>
-                        <p class="topper-program">BCA Department</p>
-                        <div class="topper-spi">SPI: 9.45 / 10</div>
-                    </div>
-                </div>
-            </div>
+            <?php 
+                $rank_index++;
+            endforeach; 
+            ?>
         </div>
     </div>
 </section>
@@ -402,37 +424,37 @@ require_once 'includes/header.php';
                         </div>
                         <div class="info-text">
                             <h5>Address</h5>
-                            <p>Opp. Ghanshyamnagar, Canal Road, Ghodasar, Ahmedabad, Gujarat</p>
+                            <p><?php echo htmlspecialchars(get_setting('site_address')); ?></p>
                         </div>
                     </div>
-
+ 
                     <div class="info-item">
                         <div class="info-icon">
                             <i class="fas fa-phone-alt"></i>
                         </div>
                         <div class="info-text">
                             <h5>Phone</h5>
-                            <p>+91 7041662208</p>
+                            <p><?php echo htmlspecialchars(get_setting('site_phone')); ?></p>
                         </div>
                     </div>
-
+ 
                     <div class="info-item">
                         <div class="info-icon">
                             <i class="fas fa-envelope"></i>
                         </div>
                         <div class="info-text">
                             <h5>Email</h5>
-                            <p>eliteinstitutebca@gmail.com</p>
+                            <p><?php echo htmlspecialchars(get_setting('site_email')); ?></p>
                         </div>
                     </div>
-
+ 
                     <div class="info-item">
                         <div class="info-icon">
                             <i class="fas fa-clock"></i>
                         </div>
                         <div class="info-text">
                             <h5>Office Hours</h5>
-                            <p>8:00 AM to 1:00 PM (Monday - Saturday)</p>
+                            <p><?php echo htmlspecialchars(get_setting('site_hours')); ?></p>
                         </div>
                     </div>
                 </div>
@@ -484,7 +506,7 @@ require_once 'includes/header.php';
             <div class="col-12">
                 <div class="map-container">
                     <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d229.57045385942686!2d72.611605!3d22.9823473!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e85006022bccb%3A0x19bad0261245c599!2sELITE%20INSTITUTE!5e0!3m2!1sen!2sin!4v1781371962498!5m2!1sen!2sin"
+                        src="<?php echo htmlspecialchars(get_setting('map_embed_url')); ?>"
                         width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>

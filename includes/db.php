@@ -52,6 +52,78 @@ try {
         ]);
     }
 
+    // Create rankers table if not exists
+    $conn->exec("CREATE TABLE IF NOT EXISTS rankers (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        name VARCHAR(100) NOT NULL,
+        department VARCHAR(100) NOT NULL,
+        spi VARCHAR(20) NOT NULL,
+        rank_title VARCHAR(50) NOT NULL,
+        rank_order INT NOT NULL DEFAULT 1,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
+
+    // Seed default rankers if table is empty
+    $stmt_rankers = $conn->query("SELECT COUNT(*) FROM rankers");
+    if ($stmt_rankers->fetchColumn() == 0) {
+        $seed_rankers = [
+            ['Prajapati Henika', 'BCA Department', '10 / 10', 'GTU Rank 1', 1],
+            ['Panchal Disha', 'BCA Department', '9.73 / 10', 'GTU Rank 2', 2],
+            ['Shah Kanal', 'BCA Department', '9.45 / 10', 'GTU Rank 3', 3]
+        ];
+        $stmt_seed_r = $conn->prepare("INSERT INTO rankers (name, department, spi, rank_title, rank_order) VALUES (?, ?, ?, ?, ?)");
+        foreach ($seed_rankers as $r) {
+            $stmt_seed_r->execute($r);
+        }
+    }
+
+    // Create site_settings table if not exists
+    $conn->exec("CREATE TABLE IF NOT EXISTS site_settings (
+        setting_key VARCHAR(50) PRIMARY KEY,
+        setting_value TEXT,
+        setting_label VARCHAR(100) NOT NULL,
+        category VARCHAR(50) DEFAULT 'general'
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
+
+    // Seed default site settings if table is empty
+    $stmt_settings = $conn->query("SELECT COUNT(*) FROM site_settings");
+    if ($stmt_settings->fetchColumn() == 0) {
+        $seed_settings = [
+            ['site_phone', '+91 7041662208', 'Phone Number', 'contact'],
+            ['site_email', 'eliteinstitutebca@gmail.com', 'Email Address', 'contact'],
+            ['site_address', 'B.V.D school campus, Ghanshyamnagar, Canal Road, Ghodasar, Ahmedabad, Gujarat - 380050', 'Campus Address', 'contact'],
+            ['site_hours', '8:00 AM to 1:00 PM (Monday to Saturday)', 'Office Hours', 'contact'],
+            ['site_whatsapp', '917041662208', 'WhatsApp Link Number', 'contact'],
+            ['social_facebook', '#', 'Facebook URL', 'social'],
+            ['social_twitter', '#', 'Twitter URL', 'social'],
+            ['social_instagram', '#', 'Instagram URL', 'social'],
+            ['social_linkedin', '#', 'LinkedIn URL', 'social'],
+            ['map_embed_url', 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d229.57045385942686!2d72.611605!3d22.9823473!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e85006022bccb%3A0x19bad0261245c599!2sELITE%20INSTITUTE!5e0!3m2!1sen!2sin!4v1781371962498!5m2!1sen!2sin', 'Google Maps Embed iframe URL', 'general'],
+            ['stat_established', '2025', 'Year Established', 'stats'],
+            ['stat_mentors', '3', 'Expert Mentors Count', 'stats'],
+            ['stat_passing_rate', '100%', 'GTU Passing Rate', 'stats']
+        ];
+        $stmt_seed_s = $conn->prepare("INSERT INTO site_settings (setting_key, setting_value, setting_label, category) VALUES (?, ?, ?, ?)");
+        foreach ($seed_settings as $s) {
+            $stmt_seed_s->execute($s);
+        }
+    }
+
+    // Load all site settings
+    $site_settings = [];
+    $settings_stmt = $conn->query("SELECT setting_key, setting_value FROM site_settings");
+    while ($row = $settings_stmt->fetch()) {
+        $site_settings[$row['setting_key']] = $row['setting_value'];
+    }
+
+    // Helper function to get setting
+    if (!function_exists('get_setting')) {
+        function get_setting($key, $default = '') {
+            global $site_settings;
+            return isset($site_settings[$key]) ? $site_settings[$key] : $default;
+        }
+    }
+
 } catch (PDOException $e) {
     // In production, log error details and show user-friendly message.
     die("Database Connection / Bootstrap Failed: " . $e->getMessage());

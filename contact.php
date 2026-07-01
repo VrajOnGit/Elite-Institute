@@ -69,8 +69,7 @@ require_once 'includes/header.php';
                         </div>
                         <div class="info-text">
                             <h5>Address</h5>
-                            <p>B.V.D school campus, Ghanshyamnagar, Canal Road, Ghodasar, Ahmedabad, Gujarat -
-                                380050</p>
+                            <p><?php echo htmlspecialchars(get_setting('site_address')); ?></p>
                         </div>
                     </div>
 
@@ -80,7 +79,7 @@ require_once 'includes/header.php';
                         </div>
                         <div class="info-text">
                             <h5>Phone Number</h5>
-                            <p>+91 7041662208</p>
+                            <p><?php echo htmlspecialchars(get_setting('site_phone')); ?></p>
                         </div>
                     </div>
 
@@ -90,7 +89,7 @@ require_once 'includes/header.php';
                         </div>
                         <div class="info-text">
                             <h5>Email Address</h5>
-                            <p>eliteinstitutebca@gmail.com</p>
+                            <p><?php echo htmlspecialchars(get_setting('site_email')); ?></p>
                         </div>
                     </div>
 
@@ -100,7 +99,7 @@ require_once 'includes/header.php';
                         </div>
                         <div class="info-text">
                             <h5>Office Working Hours</h5>
-                            <p>8:00 AM to 1:00 PM (Monday to Saturday)</p>
+                            <p><?php echo htmlspecialchars(get_setting('site_hours')); ?></p>
                         </div>
                     </div>
                 </div>
@@ -177,7 +176,7 @@ require_once 'includes/header.php';
             <div class="col-12">
                 <div class="map-container">
                     <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d229.57045385942686!2d72.611605!3d22.9823473!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e85006022bccb%3A0x19bad0261245c599!2sELITE%20INSTITUTE!5e0!3m2!1sen!2sin!4v1781371962498!5m2!1sen!2sin"
+                        src="<?php echo htmlspecialchars(get_setting('map_embed_url')); ?>"
                         width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>

@@ -15,10 +15,10 @@
                     </a>
                     <p class="mb-4">Spread your wings in the field of technology and build a successful future with industry-oriented education, experienced faculties, and modern learning infrastructure.</p>
                     <div class="footer-socials">
-                        <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="<?php echo htmlspecialchars(get_setting('social_facebook', '#')); ?>" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="<?php echo htmlspecialchars(get_setting('social_twitter', '#')); ?>" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="<?php echo htmlspecialchars(get_setting('social_instagram', '#')); ?>" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="<?php echo htmlspecialchars(get_setting('social_linkedin', '#')); ?>" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                     </div>
                 </div>
 
@@ -79,7 +79,7 @@
 
     <!-- Floating Actions -->
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/917041662208?text=Hello%20Elite%20Institute,%20I'm%20interested%20in%20BCA%20admissions." 
+    <a href="https://wa.me/<?php echo htmlspecialchars(get_setting('site_whatsapp', '917041662208')); ?>?text=Hello%20Elite%20Institute,%20I'm%20interested%20in%20BCA%20admissions." 
        class="whatsapp-float" 
        target="_blank" 
        rel="noopener noreferrer" 

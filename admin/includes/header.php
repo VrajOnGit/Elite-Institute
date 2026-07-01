@@ -45,6 +45,16 @@ $admin_page = basename($_SERVER['PHP_SELF']);
                         <i class="fas fa-file-invoice me-2"></i>BCA Admissions
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link <?php echo ($admin_page == 'rankers.php') ? 'active' : ''; ?>" href="rankers.php">
+                        <i class="fas fa-trophy me-2"></i>Manage Toppers
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?php echo ($admin_page == 'settings.php') ? 'active' : ''; ?>" href="settings.php">
+                        <i class="fas fa-cog me-2"></i>Site Settings
+                    </a>
+                </li>
                 <li class="nav-item mt-4">
                     <a class="nav-link text-warning" href="../index.php" target="_blank">
                         <i class="fas fa-external-link-alt me-2"></i>View Public Site
