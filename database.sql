@@ -25,3 +25,13 @@ CREATE TABLE IF NOT EXISTS admin_users (
 INSERT INTO admin_users (username, password) 
 VALUES ('admin', '$2y$10$BTBIiZd0XMRfoN9j0wA35enlG8UBm1LeE3ehdheQ1r8negTT.nSA6')
 ON DUPLICATE KEY UPDATE id=id;
+
+-- Table structure for gallery
+CREATE TABLE IF NOT EXISTS gallery (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    image_path VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

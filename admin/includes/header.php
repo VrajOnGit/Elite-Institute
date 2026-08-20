@@ -57,6 +57,12 @@ $admin_page = basename($_SERVER['PHP_SELF']);
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link <?php echo ($admin_page == 'gallery.php') ? 'active' : ''; ?>"
+                            href="gallery.php">
+                            <i class="fas fa-images me-2"></i>Manage Gallery
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link <?php echo ($admin_page == 'settings.php') ? 'active' : ''; ?>"
                             href="settings.php">
                             <i class="fas fa-cog me-2"></i>Site Settings

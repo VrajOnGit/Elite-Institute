@@ -29,7 +29,7 @@
                         <li><a href="index.php">Home</a></li>
                         <li><a href="about.php">About Us</a></li>
                         <li><a href="courses.php">Courses</a></li>
-                        <li><a href="facilities.php">Facilities</a></li>
+                        <li><a href="gallery.php">Gallery</a></li>
                         <li><a href="admission.php">Admission</a></li>
                         <li><a href="contact.php">Contact Us</a></li>
                     </ul>
@@ -144,6 +144,9 @@
 
     <!-- Bootstrap 5 JS Bundle (Includes Popper) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Swiper JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     
     <!-- Custom Main JS -->
     <script src="assets/js/main.js"></script>

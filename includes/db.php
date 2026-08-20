@@ -77,6 +77,30 @@ try {
         }
     }
 
+    // Create gallery table if not exists
+    $conn->exec("CREATE TABLE IF NOT EXISTS gallery (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        title VARCHAR(255) NOT NULL,
+        description TEXT,
+        image_path VARCHAR(255) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
+
+    // Seed default gallery items if table is empty
+    $stmt_gallery = $conn->query("SELECT COUNT(*) FROM gallery");
+    if ($stmt_gallery->fetchColumn() == 0) {
+        $seed_gallery = [
+            ['Tech Hackathon 2026', 'A 24-hour coding marathon where students collaborated and engineered innovative digital solutions.', 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80'],
+            ['Annual Cultural Fest 2026', 'A vibrant celebration of music, theater, and dance showcasing the diverse talents of Elite students.', 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=80'],
+            ['Cloud & AI Seminar 2026', 'Distinguished industry leaders and computer architects speaking on emergent paradigms in cloud and machine learning.', 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80'],
+            ['Sports Meet Championship', 'Elite students demonstrating teamwork, endurance, and sporting excellence during our annual athletics meet.', 'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1200&q=80']
+        ];
+        $stmt_seed_g = $conn->prepare("INSERT INTO gallery (title, description, image_path) VALUES (?, ?, ?)");
+        foreach ($seed_gallery as $g) {
+            $stmt_seed_g->execute($g);
+        }
+    }
+
     // Create site_settings table if not exists
     $conn->exec("CREATE TABLE IF NOT EXISTS site_settings (
         setting_key VARCHAR(50) PRIMARY KEY,
